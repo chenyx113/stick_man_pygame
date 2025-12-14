@@ -12,17 +12,21 @@ class Stickman:
         self.scale = scale
         self.color = color
 
-    # walking animation state
+        # walking animation state
         self._phase = 0.0
         self._amplitude = 0.0
         self.swing_speed = 8.0
         self.max_angle = math.radians(30)
 
-    # configurable attributes: movement speed (px/s) and level
+        # configurable attributes: movement speed (px/s) and level
         self.level = 0
-        self.speed = 140  # 基础速度，单位 px/s
+        self.speed = 140  # base speed in px/s
 
-    # shield timer (seconds)
+        # health (hit points)
+        self.max_health = 5
+        self.health = self.max_health
+
+        # shield timer (seconds)
         self._shield_time = 0.0
 
     def collision_radius(self):
@@ -34,7 +38,7 @@ class Stickman:
         if new_level <= self.level:
             return
         self.level = new_level
-        # 每级放大 10%、速度增加 20%
+        # each level: increase size and speed
         self.scale *= 1.1
         self.speed *= 1.2
         logger.info("stickman leveled up to %d: scale=%.2f speed=%.1f", self.level, self.scale, self.speed)
@@ -55,6 +59,20 @@ class Stickman:
 
     def is_shielded(self):
         return self._shield_time > 0.0
+
+    def take_damage(self, amount=1):
+        """Reduce health by amount and return True if dead."""
+        if amount <= 0:
+            return False
+        self.health = max(0, self.health - int(amount))
+        logger.info("stickman took %d damage, health now %d/%d", amount, self.health, self.max_health)
+        return self.health == 0
+
+    def heal(self, amount=1):
+        """Heal up to max health."""
+        if amount <= 0:
+            return
+        self.health = min(self.max_health, self.health + int(amount))
 
     def update(self, dt, vx, vy):
         moving = (abs(vx) > 0.001) or (abs(vy) > 0.001)
