@@ -1,6 +1,8 @@
 # Stickman Pygame
 
 An interactive stickman game built with Pygame. Collect stars, avoid triangle obstacles, use explosions, gain shields, and level up — with colorful visual effects.
+<img width="801" height="638" alt="截图 2025-12-14 13-16-16" src="https://github.com/user-attachments/assets/83221757-5d0b-41fe-a484-cce59cf8dde9" />
+
 
 ## Features
 
